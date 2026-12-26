@@ -1,0 +1,22 @@
+{
+  "name": "anti-cheat-work",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:engine": "npm -w @integrity/engine run build",
+    "build": "npm run build:engine && npm -w @integrity/server run build && npm -w @integrity/web run build",
+    "test": "npm -w @integrity/engine run test",
+    "dev:server": "npm -w @integrity/server run dev",
+    "dev:web": "npm -w @integrity/web run dev",
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm run dev:server\" \"npm run dev:web\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
