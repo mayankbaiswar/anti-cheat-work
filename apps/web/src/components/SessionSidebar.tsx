@@ -4,6 +4,7 @@ import type { SessionListItem } from '../api/client.js';
 import { riskLabel } from '../utils/format.js';
 import { Badge } from './Badge.js';
 import { Button } from './Button.js';
+import { Logo } from './Logo.js';
 
 export interface SessionSidebarProps {
   sessions: SessionListItem[];
@@ -28,10 +29,7 @@ export const SessionSidebar: React.FC<SessionSidebarProps> = ({
     <aside className="sidebar">
       <div className="sidebar-brand">
         <div className="brand-row">
-          <div className="brand-title">
-            <span className="brand-dot" />
-            <span>VeriCall Integrity</span>
-          </div>
+          <Logo size={30} showWordmark subtitle="Interview Integrity" />
           <Badge tone="clear">Zero Install</Badge>
         </div>
         <div className="brand-sub">Zoom / Meet / Teams Live Add-on</div>
